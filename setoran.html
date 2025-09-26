@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setoran Sampah - Bank Sampah Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="app-body">
+
+<div class="wrapper">
+    <aside id="sidebar">
+        <div class="sidebar-header"><img src="https://i.ibb.co/rpJ8z3p/leaf-logo.png" alt="Logo" class="sidebar-logo"><h3>Bank Sampah</h3></div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-item"><a href="index.html" class="sidebar-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="nasabah.html" class="sidebar-link"><i class="fas fa-users"></i><span>Manajemen Nasabah</span></a></li>
+            <li class="sidebar-item active"><a href="setoran.html" class="sidebar-link"><i class="fas fa-balance-scale"></i><span>Setoran Sampah</span></a></li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-money-bill-wave"></i><span>Penarikan Saldo</span></a></li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-trash"></i><span>Daftar Harga Sampah</span></a></li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Laporan</span></a></li>
+            <li class="sidebar-title">Akun</li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-cog"></i><span>Pengaturan</span></a></li>
+            <li class="sidebar-item"><a href="login.html" class="sidebar-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <div id="main-content">
+        <header id="header">
+            <button class="btn d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <h5 class="header-title d-none d-md-block">Transaksi Setoran Sampah</h5>
+            <div class="ms-auto"><a href="#" class="user-dropdown"><i class="fas fa-user-circle"></i><span>Admin Utama</span></a></div>
+        </header>
+
+        <main class="content-area container-fluid">
+            <ul class="nav nav-tabs" id="setoranTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="buat-setoran-tab" data-bs-toggle="tab" data-bs-target="#buat-setoran-pane" type="button">
+                        <i class="fas fa-plus me-2"></i>Buat Setoran Baru
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="riwayat-setoran-tab" data-bs-toggle="tab" data-bs-target="#riwayat-setoran-pane" type="button">
+                        <i class="fas fa-history me-2"></i>Riwayat Setoran Hari Ini
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="setoranTabContent">
+                <div class="tab-pane fade show active" id="buat-setoran-pane">
+                    <div class="row g-4 mt-1">
+                        <div class="col-lg-7"><div class="card main-chart-card"><div class="card-body"><div class="mb-4"><label class="form-label fw-bold">1. Pilih Nasabah</label><input class="form-control" list="nasabahOptions" id="nasabah-search" placeholder="Ketik untuk mencari nama nasabah..."><datalist id="nasabahOptions"><option value="Budi Santoso"></option><option value="Citra Lestari"></option><option value="Donny Kurniawan"></option></datalist></div><hr><div class="mb-3"><label class="form-label fw-bold">2. Input Item Sampah</label><div id="item-sampah-list"></div><button type="button" class="btn btn-outline-primary mt-2" id="add-item-btn"><i class="fas fa-plus"></i> Tambah Item</button></div></div></div></div>
+                        <div class="col-lg-5"><div class="card main-chart-card"><div class="card-header"><h6 class="card-title mb-0">Ringkasan Transaksi</h6></div><div class="card-body"><div class="summary-nasabah mb-3 p-3 bg-light rounded"><p class="mb-1">Nasabah:</p><h5 class="mb-0" id="summary-nama-nasabah">-</h5><small class="text-muted" id="summary-id-nasabah"></small></div><div id="summary-items"><p class="text-center text-muted">Belum ada item ditambahkan</p></div><hr><div class="d-flex justify-content-between h5"><span>Total Berat:</span><span class="fw-bold" id="summary-total-berat">0 Kg</span></div><div class="d-flex justify-content-between h4"><span>Total Nilai Setoran:</span><span class="fw-bold text-success" id="summary-total-nilai">Rp 0</span></div><div class="d-grid mt-4"><button class="btn btn-success btn-lg" id="btn-simpan-setoran">Simpan Transaksi</button></div></div></div></div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="riwayat-setoran-pane">
+                    <div class="card main-chart-card mt-3">
+                        <div class="card-body">
+                            <table id="riwayatSetoranTable" class="table table-hover" style="width:100%">
+                                <thead><tr><th>ID Transaksi</th><th>Nama Nasabah</th><th>Total Berat</th><th>Total Nilai</th><th>Waktu</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<template id="item-sampah-template">
+    <div class="row g-2 mb-2 item-sampah-row">
+        <div class="col-5"><select class="form-select item-kategori"><option selected disabled>Pilih Sampah</option></select></div>
+        <div class="col-3"><div class="input-group"><input type="number" class="form-control item-berat" placeholder="0" min="0" step="0.1"><span class="input-group-text">Kg</span></div></div>
+        <div class="col-3"><input type="text" class="form-control item-subtotal" placeholder="Rp 0" readonly></div>
+        <div class="col-1"><button class="btn btn-sm btn-outline-danger btn-remove-item"><i class="fas fa-times"></i></button></div>
+    </div>
+</template>
+
+<div class="toast-container position-fixed top-0 end-0 p-3"><div id="liveToast" class="toast" role="alert"><div class="toast-header"><strong class="me-auto text-success"><i class="fas fa-check-circle me-2"></i>Sukses</strong><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body"></div></div></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

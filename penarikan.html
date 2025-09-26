@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penarikan Saldo - Bank Sampah Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="app-body">
+
+<div class="wrapper">
+    <aside id="sidebar">
+        <div class="sidebar-header"><img src="https://i.ibb.co/rpJ8z3p/leaf-logo.png" alt="Logo" class="sidebar-logo"><h3>Bank Sampah</h3></div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-item"><a href="index.html" class="sidebar-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="nasabah.html" class="sidebar-link"><i class="fas fa-users"></i><span>Manajemen Nasabah</span></a></li>
+            <li class="sidebar-item"><a href="setoran.html" class="sidebar-link"><i class="fas fa-balance-scale"></i><span>Setoran Sampah</span></a></li>
+            <li class="sidebar-item active"><a href="penarikan.html" class="sidebar-link"><i class="fas fa-money-bill-wave"></i><span>Penarikan Saldo</span></a></li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-trash"></i><span>Daftar Harga Sampah</span></a></li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Laporan</span></a></li>
+            <li class="sidebar-title">Akun</li>
+            <li class="sidebar-item"><a href="#" class="sidebar-link"><i class="fas fa-cog"></i><span>Pengaturan</span></a></li>
+            <li class="sidebar-item"><a href="login.html" class="sidebar-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <div id="main-content">
+        <header id="header">
+            <button class="btn d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <h5 class="header-title d-none d-md-block">Transaksi Penarikan Saldo</h5>
+            <div class="ms-auto"><a href="#" class="user-dropdown"><i class="fas fa-user-circle"></i><span>Admin Utama</span></a></div>
+        </header>
+
+        <main class="content-area container-fluid">
+            <ul class="nav nav-tabs" id="penarikanTab" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" id="tarik-saldo-tab" data-bs-toggle="tab" data-bs-target="#tarik-saldo-pane" type="button"><i class="fas fa-hand-holding-usd me-2"></i>Tarik Saldo</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="riwayat-tarik-tab" data-bs-toggle="tab" data-bs-target="#riwayat-tarik-pane" type="button"><i class="fas fa-history me-2"></i>Riwayat Penarikan</button></li>
+            </ul>
+
+            <div class="tab-content" id="penarikanTabContent">
+                <div class="tab-pane fade show active" id="tarik-saldo-pane">
+                    <div class="row g-4 mt-1">
+                        <div class="col-lg-7">
+                            <div class="card main-chart-card">
+                                <div class="card-body">
+                                    <form id="penarikanForm">
+                                        <div class="mb-4"><label class="form-label fw-bold">1. Pilih Nasabah</label><input class="form-control form-control-lg" list="nasabahOptions" id="nasabah-search-tarik" placeholder="Ketik nama nasabah untuk memulai...">
+                                            <datalist id="nasabahOptions"><option value="Budi Santoso"></option><option value="Citra Lestari"></option><option value="Donny Kurniawan"></option></datalist>
+                                        </div>
+                                        <div id="form-input-penarikan" class="d-none">
+                                            <hr><div class="mb-3"><label class="form-label fw-bold">2. Masukkan Jumlah Penarikan</label><div class="input-group input-group-lg"><span class="input-group-text">Rp</span><input type="number" class="form-control" id="jumlah-penarikan" placeholder="0" min="0"></div><div id="validation-message" class="form-text text-danger d-none">Jumlah penarikan melebihi saldo yang tersedia.</div></div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card main-chart-card">
+                                <div class="card-header"><h6 class="card-title mb-0">Ringkasan Penarikan</h6></div>
+                                <div class="card-body summary-penarikan">
+                                    <div class="summary-item"><span>Nasabah</span><strong id="summary-nama">-</strong></div>
+                                    <div class="summary-item"><span>Saldo Tersedia</span><strong id="summary-saldo-tersedia">Rp 0</strong></div>
+                                    <hr>
+                                    <div class="summary-item"><span>Jumlah Ditarik</span><strong id="summary-jumlah-ditarik" class="text-danger">Rp 0</strong></div>
+                                    <div class="summary-item h5"><span>Sisa Saldo</span><strong id="summary-sisa-saldo" class="text-success fw-bold">Rp 0</strong></div>
+                                    <div class="d-grid mt-4"><button class="btn btn-success btn-lg" id="btn-konfirmasi-tarik" disabled>Konfirmasi Penarikan</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="riwayat-tarik-pane">
+                    <div class="card main-chart-card mt-3"><div class="card-body"><table id="riwayatTarikTable" class="table table-hover" style="width:100%"><thead><tr><th>ID Transaksi</th><th>Nama Nasabah</th><th>Jumlah Penarikan</th><th>Tanggal</th><th>Petugas</th></tr></thead><tbody></tbody></table></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
